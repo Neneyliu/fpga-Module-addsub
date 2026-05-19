@@ -1,0 +1,29 @@
+module top_module(
+    input [31:0] a,
+    input [31:0] b,
+    input sub,
+    output [31:0] sum
+);
+    wire carry;
+    wire [31:0]b_yihuo;
+    assign b_yihuo = b^{32{sub}} ;
+    
+    add16 low(
+        .a(a[15:0]),
+        .b(b_yihuo[15:0]),
+        .cin(sub),
+        .cout(carry),
+        .sum(sum[15:0])
+    );
+    
+    add16 high(
+        .a(a[31:16]),
+        .b(b_yihuo[31:16]),
+        .cin(carry),
+        .cout(),
+        .sum(sum[31:16])
+    );
+    
+        
+
+endmodule
